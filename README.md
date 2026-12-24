@@ -6,17 +6,17 @@ Idiomas suportados: inglês, francês, italiano, espanhol e chinês (mandarim).
 
 ---
 
-## 🌐 Compatibilidade
+## Compatibilidade
 
 Compatível com o **Google Chrome** e outros navegadores modernos baseados em **Chromium** (como Microsoft Edge, Brave e Opera).
 
 ---
 
-## 🛠️ Como Configurar e Instalar
+## Como Configurar e Instalar
 
 ### 1. Configuração
 
-5. \*\*Obtenha suas Chaves e guarde nas configurações da extensão:
+5. Obtenha suas Chaves e guarde nas configurações da extensão:
    - **LLM (Groq - Plano Gratuito):** Obtenha sua chave em [console.groq.com/keys](https://console.groq.com/keys);
    - **Merriam-Webster Learner's Dictionary (Opcional - Inglês):** Crie uma conta gratuita em [dictionaryapi.com](https://dictionaryapi.com) (**importante:** escolha o _Learner's Dictionary_ ao se cadastrar);
 
@@ -31,7 +31,7 @@ Compatível com o **Google Chrome** e outros navegadores modernos baseados em **
 
 ---
 
-## 🇨🇳 Recursos Opcionais (Chinês)
+## Chinês
 
 O dicionário de chinês **não vem embutido** no projeto devido ao tamanho do arquivo e questões licenciais. Para habilitá-lo:
 
@@ -57,7 +57,3 @@ O dicionário de chinês **não vem embutido** no projeto devido ao tamanho do a
 - **Francês / Italiano / Espanhol:** Wiktionary (licença CC BY-SA), consultado via API pública.
 - **Inglês:** Merriam-Webster Learner's Dictionary (chave de propriedade do usuário) e Free Dictionary API.
 - **Segurança:** Nenhuma chave secreta de IA ou de dicionário é enviada ou armazenada no código-fonte público da extensão.
-
-```
-
-```
