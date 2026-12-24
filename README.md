@@ -12,7 +12,7 @@ Compatível com o **Google Chrome** e outros navegadores modernos baseados em **
 
 ---
 
-## Como Configurar e Instalar
+## Como Configurar
 
 ### 1. Configuração
 
@@ -21,8 +21,12 @@ Compatível com o **Google Chrome** e outros navegadores modernos baseados em **
    - **Merriam-Webster Learner's Dictionary (Opcional - Inglês):** Crie uma conta gratuita em [dictionaryapi.com](https://dictionaryapi.com) (**importante:** escolha o _Learner's Dictionary_ ao se cadastrar);
 
 ---
+### 2. Instalar projeto 
 
-### 2. Instalando a Extensão no Navegador
+Dentro do repositório, acesse *Code* e clique em *Download as ZIP*
+<img width="428" height="387" alt="image" src="https://github.com/user-attachments/assets/99b43671-dba3-45e7-9d68-9c5605c1c274" />
+
+### 3. Instalando a Extensão no Navegador
 
 1. Abra o seu navegador (Chrome, Edge, Brave ou Opera) e acesse a página de extensões (ex: `chrome://extensions` ou `edge://extensions`).
 2. Ative o **Modo do desenvolvedor** no canto da tela.
