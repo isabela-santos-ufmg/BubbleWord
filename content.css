@@ -1,0 +1,29 @@
+:root { --wcs-neon: #F4FF3A; }
+
+html.wcs-on ::selection {
+  background: var(--wcs-neon);
+  color: #000;
+}
+
+html.wcs-on ::highlight(wcs-mark) {
+  background-color: var(--wcs-neon);
+  color: #000;
+}
+
+/* Bolinha que segue o mouse */
+.wcs-ball {
+  display: none;
+  position: fixed;
+  left: 0; top: 0;
+  width: 26px; height: 26px;
+  margin: -13px 0 0 -13px;          /* centraliza a bolinha na ponta do mouse */
+  border-radius: 50%;
+  background: rgba(244, 255, 58, .5);
+  box-shadow: 0 0 10px rgba(244, 255, 58, .6);
+  pointer-events: none;             /* nunca atrapalha cliques */
+  z-index: 2147483646;
+  transition: width .12s, height .12s, margin .12s, opacity .15s;
+}
+html.wcs-on .wcs-ball { display: block; }
+.wcs-ball.down { width: 36px; height: 36px; margin: -18px 0 0 -18px; }
+.wcs-ball.hidden { opacity: 0; }

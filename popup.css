@@ -1,0 +1,136 @@
+:root {
+  /* cores */
+  --bg:            #FFFFFF;
+  --surface:       #F3F3F3;   
+  --border:        #E6E6E6;
+  --text:          #8E8E93;
+  --text-strong:   #4B4B50;
+  --card-1:        #DDFFE2;  
+  --card-2:        #EBFFB3;   
+  --card-3:        #EDD6F2;   
+  --neon:          #F4FF3A;
+
+  /* medidas */
+  --popup-width:   507px;
+  --padding:       16px;
+  --gap:           8px;
+  --radius-card:   5px;
+  --radius-pill:   999px;
+  --control-h:     22px;     
+  --btn-w:         46px;
+  --card-min-h:    35px;
+
+  /* tipografia */
+  --font: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-size: 15px;
+}
+
+/* =====================================================
+   2) LAYOUT
+   ===================================================== */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  width: var(--popup-width);
+  background: var(--bg);
+  color: var(--text);
+  font: var(--font-size)/1.45 var(--font);
+}
+
+.top { display: flex; align-items: center; gap: var(--gap); padding: var(--padding) var(--padding) 12px; }
+
+.search {
+  flex: 1; display: flex; align-items: center; gap: 6px;
+  height: var(--control-h); padding: 0 12px;
+  background: var(--surface); border-radius: var(--radius-pill);
+}
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; color: var(--text-strong); }
+.search input::placeholder { color: var(--text); }
+
+.pill {
+  width: var(--btn-w); height: var(--control-h);
+  display: grid; place-items: center;
+  border: 0; border-radius: var(--radius-pill);
+  background: var(--surface); cursor: pointer;
+}
+.pill:hover { background: #E9E9E9; }
+.pill.armed { background: #FFD9D9; }
+
+.close { border: 0; background: none; cursor: pointer; width: 30px; height: 30px; display: grid; place-items: center; }
+.close .ico { width: 22px; height: 22px; }
+
+.ico { width: 15px; height: 15px; fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* =====================================================
+   3) CARDS — cores se repetem de 3 em 3 (nth-child)
+   ===================================================== */
+.list { padding: 0 var(--padding); max-height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: var(--gap); }
+
+.card {
+  position: relative;
+  min-height: var(--card-min-h);
+  flex-shrink: 0;            /* sem isso, a lista flex ESPREME os cartões e o texto se sobrepõe */
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: var(--radius-card);
+  background: var(--card-1);
+}
+.card:nth-child(3n+2) { background: var(--card-2); }
+.card:nth-child(3n+3) { background: var(--card-3); }
+
+.card p { margin: 0; color: var(--text-strong); }
+.card b { font-weight: 700; }
+.card .sentence { display: block; margin-top: 2px; font-size: 12px; font-style: italic; color: var(--text); }  /* apague se não quiser a frase */
+
+.card .del {
+  position: absolute; top: 6px; right: 8px;
+  border: 0; background: none; color: var(--text); cursor: pointer; font-size: 16px; line-height: 1;
+  opacity: 0; transition: opacity .12s;
+}
+.card:hover .del { opacity: 1; }
+
+.empty { padding: 18px 4px; text-align: center; }
+
+/* =====================================================
+   4) RODAPÉ + SWITCH
+   ===================================================== */
+.foot { display: flex; justify-content: space-between; align-items: center; padding: 12px var(--padding) var(--padding); font-size: 12px; }
+.foot a { color: var(--text); }
+.foot small { opacity: .8; }
+
+.switch { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.switch input { position: absolute; opacity: 0; }
+.track { width: 30px; height: 16px; border-radius: 999px; background: #D5D5D8; position: relative; transition: background .15s; }
+.track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.switch input:checked + .track { background: var(--neon); }
+.switch input:checked + .track::after { transform: translateX(14px); }
+.switch input:focus-visible + .track { outline: 2px solid var(--text); outline-offset: 2px; }
+
+/* =====================================================
+   5) CARTÕES EXPANSÍVEIS (clique para abrir)
+   ===================================================== */
+.card .main {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden; padding-right: 16px;
+}
+.card.open .main { display: block; -webkit-line-clamp: unset; }
+
+.card .detail { display: none; margin-top: 8px; font-size: 13px; color: var(--text-strong); }
+.card.open .detail { display: block; }
+
+.detail .ph { color: var(--text); margin-bottom: 4px; }
+.sense { padding: 3px 6px; border-radius: 6px; }
+.sense.hit { background: rgba(255, 255, 255, .7); font-weight: 600; }   /* sentido que combina com o contexto */
+.detail .expl { margin-top: 6px; white-space: pre-wrap; }
+.detail .src { display: inline-block; margin-top: 6px; font-size: 12px; color: var(--text); }
+
+/* =====================================================
+   6) SELETOR DE IDIOMA
+   ===================================================== */
+.langbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px var(--padding) 0; font-size: 12px; }
+.langbar label { display: flex; align-items: center; gap: 8px; }
+.langbar select {
+  height: var(--control-h); padding: 0 10px; border: 0; border-radius: var(--radius-pill);
+  background: var(--surface); color: var(--text-strong); font: inherit; cursor: pointer;
+}
+.langbar small { color: var(--text); }

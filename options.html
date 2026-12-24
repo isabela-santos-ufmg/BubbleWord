@@ -1,0 +1,59 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Configurações</title>
+<style>
+  body { font: 14px system-ui; max-width: 600px; margin: 30px auto; padding: 0 12px; }
+  h2 { margin-top: 34px; border-top: 1px solid #ddd; padding-top: 18px; }
+  h2:first-of-type { border: 0; margin-top: 0; padding: 0; }
+  label { display: block; margin-top: 14px; font-weight: 600; }
+  input, select { width: 100%; padding: 6px; margin-top: 4px; box-sizing: border-box; }
+  button { margin-top: 12px; padding: 8px 14px; cursor: pointer; }
+  small, .muted { color: #666; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #eee; }
+  .row button { margin: 0; padding: 4px 10px; }
+  progress { width: 100%; margin-top: 10px; }
+</style></head>
+<body>
+  <h2>Configuração da IA (API compatível com OpenAI)</h2>
+  <label>API Key <input id="apiKey" type="password"></label>
+  <small>Groq: console.groq.com/keys (plano gratuito)</small>
+  <label>Merriam-Webster Learner's Dictionary — chave (opcional) <input id="mwKey" type="password"></label>
+  <small>Chave grátis em dictionaryapi.com (escolha o Learner's Dictionary ao se cadastrar)</small>
+  <label>URL da API <input id="apiUrl"></label>
+  <label>Modelo principal <input id="model"></label>
+  <button id="list" type="button">Listar modelos disponíveis na minha conta</button>
+  <div id="models"></div>
+  <label>Modelos reserva (separados por vírgula, usados em ordem se o principal falhar) <input id="fallbackModels"></label>
+  <label>Idioma da explicação <input id="explainLang"></label>
+
+  <h2>Chinês (mandarim)</h2>
+  <p class="muted">O dicionário <b>não vem junto com a extensão</b>. Baixe o <b>CC-CEDICT</b> (licença CC BY-SA) na página
+    de download do MDBG (mdbg.net → "CC-CEDICT download") e escolha o arquivo abaixo:
+    o <code>.gz</code> como baixado, ou o texto já extraído (<code>.u8</code> / <code>.txt</code>).
+    A importação leva alguns segundos e fica guardada só no seu navegador.</p>
+  <div id="zhStatus">Verificando…</div>
+  <input type="file" id="zhFile" accept=".gz,.txt,.u8">
+  <button id="zhImport" type="button">Importar dicionário</button>
+  <button id="zhClear" type="button">Remover dicionário</button>
+  <progress id="zhProg" hidden></progress>
+  <label>Escrita nas explicações em chinês
+    <select id="zhScript">
+      <option value="simplificados">Simplificado 简体</option>
+      <option value="tradicionais">Tradicional 繁體</option>
+    </select>
+  </label>
+  <small>O painel sempre mostra as duas escritas e o pinyin quando elas diferem.</small>
+
+  <h2>Francês, italiano, espanhol</h2>
+  <p class="muted">Usam a API gratuita do Wiktionary (sem chave, sem download). Escolha o idioma no popup da extensão,
+    ou deixe em "Automático": a extensão tenta detectar pela frase e pelo idioma da página.</p>
+
+  <h2>Sites lembrados</h2>
+  <div id="sites"></div>
+
+  <h2>Créditos</h2>
+  <p class="muted">Definições em chinês: CC-CEDICT (CC BY-SA). Definições em francês/italiano/espanhol: Wiktionary (CC BY-SA).
+    Inglês: Merriam-Webster Learner's Dictionary (sua própria chave) e Free Dictionary API.</p>
+
+  <p><button id="save">Salvar configurações</button> <span id="msg"></span></p>
+  <script type="module" src="options.js"></script>
+</body></html>

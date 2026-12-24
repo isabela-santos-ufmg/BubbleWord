@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <label class="search">
+      <input id="q" placeholder="Buscar...">
+      <svg viewBox="0 0 24 24" class="ico"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    </label>
+    <button class="pill" id="export" title="Exportar CSV" aria-label="Exportar CSV">
+      <svg viewBox="0 0 24 24" class="ico"><path d="M12 15V4M8 8l4-4 4 4M5 14v5h14v-5"/></svg>
+    </button>
+    <button class="pill" id="clear" title="Apagar todas as palavras" aria-label="Apagar todas">
+      <svg viewBox="0 0 24 24" class="ico"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg>
+    </button>
+    <button class="close" id="close" title="Fechar" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" class="ico"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </header>
+
+  <main id="list" class="list"></main>
+
+  <div class="langbar">
+    <label>Idioma de estudo
+      <select id="studyLang">
+        <option value="auto">Automático (detectar)</option>
+        <option value="en">Inglês</option>
+        <option value="fr">Francês</option>
+        <option value="it">Italiano</option>
+        <option value="es">Espanhol</option>
+        <option value="zh">Chinês (pinyin)</option>
+      </select>
+    </label>
+    <small>Caracteres chineses e pinyin com tons são detectados.</small>
+  </div>
+
+  <footer class="foot">
+    <label class="switch">
+      <input type="checkbox" id="enabled">
+      <span class="track"></span>
+      <span>Extensão ligada <small>(Alt+Shift+W)</small></span>
+    </label>
+    <a href="#" id="opts">Configurar IA</a>
+  </footer>
+  <script src="popup.js"></script>
+</body></html>
